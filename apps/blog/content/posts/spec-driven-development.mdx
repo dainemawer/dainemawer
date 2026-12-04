@@ -1,20 +1,28 @@
 ---
-title: 'Spec-Driven Development: Why the Spec Is Becoming the New Code Review'
-dek: Prompts drift. A versioned spec is how teams are catching it before it ships.
+title: 'Spec-Driven Development With AI Agents: A Template That Works'
+dek: Prompts drift, and a spec that only sits next to the code doesn't stop them. The spec is becoming the new code review, which means it only works if someone reviews the diff against it.
 date: '2026-09-21'
+updated: '2026-12-02'
 topics:
   - staff-engineering
   - ai
-shortAnswer: Spec-driven development treats a written spec, not a one-off prompt, as the source of truth an agent codes against. GitClear's 2026 research found duplicated code blocks up 81% since 2023, the drift this practice is meant to catch. Write acceptance criteria before delegating, version the spec with the code, and review the diff against it, not on its own.
+shortAnswer: Spec-driven development with AI agents means writing a short, versioned spec before delegating, then reviewing the agent's diff against it instead of on its own terms. A 2026 study of 88,052 pull requests found specs alone don't reduce defects. The value is in the review, so make each requirement checkable and tie it to a test.
 takeaways:
-  - "A spec isn't a PRD. It's a short, testable contract: what the system must do, what it explicitly shouldn't, and how you'll know it's done, written before any code exists."
-  - "GitClear's 2026 code quality research, drawn from real commit histories, found duplicated code blocks up 81% since 2023, and refactoring's share of changed lines sliding from around a quarter in 2021 to under 10% by 2024. That's what happens when agents ship against a vague prompt instead of a fixed target."
-  - "Write the spec yourself, or edit an agent's first draft of one, before any implementation starts. A spec written after the code is documentation, not a contract, and it won't catch anything."
-  - "Version the spec in the same PR as the code it produced. When the two disagree, that's the actual bug report, whether the code drifted from the spec or the spec never matched what you meant."
-  - "Review the diff against the spec first, then the spec against the ticket. A clean diff that satisfies the wrong spec is still the wrong feature, just harder to notice."
+  - "A spec isn't a PRD. It's a short, testable contract: what the system must do, what it explicitly shouldn't, the ambiguous cases you've already decided, and how you'll know it's done, written before any code exists."
+  - "GitClear's 2026 research, built from 623 million code changes, found duplicated code blocks up 81% since 2023 and moved code (its refactoring signal) down from 21% of changed lines in 2022 to 3.8% in 2026. That's what agents shipping against vague prompts looks like in commit history."
+  - "Having a spec isn't the win. An ESEM 2026 study of 88,052 open-source pull requests found no meaningful defect difference between PRs with spec artifacts and PRs without. The spec pays off only when someone reviews the diff against it."
+  - "Write the spec yourself, or edit an agent's first draft of one, before implementation starts. A spec written after the code is documentation, not a contract, and it won't catch anything."
+  - "Give every requirement an ID and make the tests name it. Reviewing against the spec then becomes a lookup instead of a reading exercise."
+  - "Version the spec in the same PR as the code. When the two disagree, that's the bug report, whether the code drifted or the spec never matched what you meant."
 faq:
-  - question: What is spec-driven development?
-    answer: A methodology where a written, versioned specification, not a prompt, is the source of truth an AI agent codes against. The team writes acceptance criteria and constraints first, the agent generates an implementation plan from that spec, and the code is reviewed against it rather than judged on its own.
+  - question: What is spec-driven development in AI coding?
+    answer: Spec-driven development is a way of working with AI coding agents where a written, versioned specification is the source of truth the agent codes against, instead of a one-off prompt. The team writes acceptance criteria and constraints first, the agent implements against them, and the diff is reviewed against the spec rather than judged on its own.
+  - question: What should a spec for an AI coding agent include?
+    answer: 'Keep it to five parts: the problem in a sentence or two, the behaviors the code must have (each one checkable), what it must not touch, the ambiguous cases you have already decided, and a done-when list that maps each requirement to a test. Anything still undecided goes in an open-questions list the agent must stop on.'
+  - question: Does spec-driven development reduce bugs?
+    answer: Not on its own. A 2026 ESEM study of 88,052 pull requests across 119 open-source repositories found no meaningful difference in defect introduction between PRs with specification artifacts and PRs without, after matching for task complexity. Specs help when reviewers check the diff against them, which is a practice, not an artifact.
+  - question: What are the best spec-driven development tools?
+    answer: 'The common ones are GitHub Spec Kit (open source, works with most coding agents), AWS Kiro (a spec-first IDE), Tessl (specs and a registry of usage specs for libraries) and OpenSpec (open source, strong on existing codebases). None is required. A markdown file in the repo and a review habit get you most of the value.'
   - question: How is spec-driven development different from vibe coding?
     answer: Vibe coding is describing a goal in a prompt and accepting whatever code comes back if it looks right. Spec-driven development inserts a written, reviewable contract between the request and the code, so drift gets caught at the spec stage instead of discovered in production.
   - question: Do I need a tool like GitHub Spec Kit to do spec-driven development?
@@ -22,11 +30,15 @@ faq:
 needsRewrite: false
 ---
 
-Vibe coding, describing what you want in a prompt and accepting whatever comes back if it looks right, was never going to hold up at scale, and by 2026 the data backs that up. GitClear's 2026 code quality research, built from real commit histories rather than survey responses, found duplicated code blocks up 81% since 2023. The same body of GitClear data shows refactoring's share of changed lines sliding from around a quarter in 2021 to under 10% by 2024. Code is getting written faster and maintained less, and the gap between those two numbers is where technical debt actually accumulates.
+Most teams adopting spec-driven development with AI agents are measuring the wrong thing: whether a spec exists. The best evidence so far says a spec sitting next to a pull request doesn't reduce defects by itself. What changes the outcome is reviewing the agent's diff against a spec that was written before the agent started.
 
-Spec-driven development is the response that stuck. Not because it's new, engineers have written specs before code for decades, but because AI agents made the old failure mode visible at a speed and volume that made it impossible to ignore. An agent given a vague prompt doesn't ask clarifying questions the way a person eventually would. It produces something plausible, and plausible is exactly the problem: the diff reads cleanly, passes the tests it wrote for itself, and still isn't what you meant.
+The problem the practice is meant to solve is real. [GitClear's 2026 code quality report](https://www.gitclear.com/the_ai_code_quality_maintainability_gap), built from 623 million code changes rather than survey responses, found duplicated code blocks up 81% between 2023 and 2026. Over the same stretch, moved code, which GitClear uses as its signal for refactoring, fell from 21% of changed lines in 2022 to 3.8% in 2026. GitClear sells code analytics, so read it as vendor research, but the direction matches what most reviewers see. Code is getting written faster and maintained less, and the gap between those two numbers is where technical debt accumulates.
 
-GitHub open-sourced Spec Kit in September 2025 as a direct response to this, giving Copilot, Claude Code, and other agents a structured process instead of a blank prompt box. Other tools followed the same shape. The common thread across all of them is simple enough to use without any tooling at all: write the spec first, treat it as the thing under version control, and review the code against it.
+## What is spec-driven development with AI agents?
+
+Spec-driven development means a short written spec, not a prompt, is the thing an agent codes against and the thing a reviewer checks the result against. It isn't new. Engineers have written specs before code for decades. What changed is that agents made the old failure mode visible at a speed and volume nobody could ignore. An agent given a vague prompt doesn't ask clarifying questions the way a person eventually would. It produces something plausible, and plausible is exactly the problem: the diff reads cleanly, passes the tests it wrote for itself, and still isn't what you meant.
+
+GitHub open-sourced [Spec Kit](https://github.com/github/spec-kit) in September 2025 to give Copilot, Claude Code and other agents a structured process instead of a blank prompt box, and other tools followed the same shape. The common thread is simple enough to use without any tooling at all: write the spec first, keep it under version control, and review the code against it.
 
 ## A spec is a contract, not a PRD
 
@@ -38,6 +50,45 @@ The word "spec" gets overloaded fast, so it's worth being specific about what ma
 
 That last point is what separates a spec from documentation. Documentation describes what code does after the fact. A spec constrains what gets written before it exists. If it can't be checked, it isn't doing that job yet, it's just a longer prompt. It's the same instinct behind [agreeing a review process before development starts](/effective-code-reviews), moved one step earlier.
 
+## A spec template for AI agents
+
+This is the whole template. It lives in the repo next to the code, one file per feature, and it should fit on one screen.
+
+```markdown
+# Spec: <feature name>
+
+Ticket: <link>
+Approved by: <the human who signed off, before implementation>
+Status: draft | approved | superseded
+
+## Problem
+One or two sentences: what's wrong or missing today, and for whom.
+
+## Must
+- M1: <checkable behavior, written as input -> expected result>
+- M2: ...
+
+## Must not
+- N1: <adjacent problem the agent should leave alone>
+- N2: <files, modules or public APIs that are out of bounds>
+
+## Decisions
+- D1: <an ambiguous case and what we chose>
+  e.g. malformed CSV rows: skip the row, log it, keep the batch going
+
+## Done when
+- [ ] Every M-item has a test whose name starts with its ID ("M1: ...")
+- [ ] The diff touches nothing outside: <paths>
+- [ ] <any manual check, and who does it>
+
+## Open questions
+- <anything undecided; the agent stops and asks instead of guessing>
+```
+
+Three parts do most of the work. Decisions is where you write down the cases an agent would otherwise settle silently, which is where most "it works, but not like that" review comments come from. The IDs and test names turn review against the spec into a lookup: for each M-item, find the test, read it, check it asserts what the spec says. Open questions gives the agent a sanctioned place to stop. Put an instruction in your agent config that any non-empty open questions section blocks implementation.
+
+If a spec grows past about 40 lines, that's usually two features. Split it.
+
 ## Write it before you delegate, not after
 
 The instinct that kills this practice fastest is writing the spec after the fact, once the agent has already produced something and you're rationalizing what it built. That's not a spec, it's a changelog with better formatting.
@@ -48,7 +99,9 @@ This doesn't mean you have to write every word yourself. Letting an agent draft 
 
 ## Keep the spec small enough to be worth reading
 
-The failure mode on the other side is over-specifying: turning a two-paragraph contract into a twelve-page waterfall document nobody reads, which just recreates the exact process spec-driven development was supposed to replace. A spec that takes longer to review than the code it produces has stopped paying for itself.
+The failure mode on the other side is over-specifying: turning a two-paragraph contract into a twelve-page waterfall document nobody reads, which recreates the exact process spec-driven development was supposed to replace. A spec that takes longer to review than the code it produces has stopped paying for itself.
+
+The same goes for the standing context around specs. Thoughtworks' Technology Radar reported teams using Spec Kit on existing codebases running into instruction bloat: project context kept getting added until the agent's instructions degraded into context rot. Treat that context like [any other instruction file, which is to say like code](/agent-instruction-files-are-code), and prune it.
 
 A useful test: if you can't imagine an agent or a teammate meaningfully disagreeing with a line in the spec, it probably doesn't need to be there. Constraints and edge cases earn their place. Restating what a REST endpoint obviously does doesn't.
 
@@ -62,20 +115,43 @@ It also makes the second and third pass through a feature cheaper. Six months fr
 
 ## Review the diff against the spec first
 
-This is the part of the practice that actually changes how a review happens, and it's a small but real shift from [reviewing AI-generated code on its own terms](/reviewing-ai-generated-code). Before checking whether the code is correct line by line, check whether it satisfies the spec. Before approving the spec's own coverage, check it against the ticket or the problem it was meant to solve.
+This is the part of the practice that changes how a review happens, and it's a small but real shift from [reviewing AI-generated code on its own terms](/reviewing-ai-generated-code). Before checking whether the code is correct line by line, check whether it satisfies the spec. Before approving the spec's own coverage, check it against the ticket or the problem it was meant to solve.
 
 A diff that's clean, passes CI, and perfectly satisfies a spec that missed an edge case is still the wrong feature. Catching that at the spec is far cheaper than catching it in production, and far cheaper than catching it three PRs later once other code has been built on top of the gap.
 
-This reordering matters specifically because of how agents fail. An agent rarely produces code that's obviously broken. It produces code that's obviously plausible, which is a much harder thing to catch by reading the diff alone. Reviewing against a spec written before the code existed removes the temptation to grade the implementation on its own confident-looking terms.
+This reordering matters because of how agents fail. An agent rarely produces code that's obviously broken. It produces code that's obviously plausible, which is much harder to catch by reading the diff alone. A spec's done-when list is a small version of the [answer key that made AWS's agent swarm work](/aws-emulator-agent-swarm-answer-key): something outside the agent's own output to grade it against.
+
+## Spec-driven development tools: Spec Kit, Kiro, Tessl and OpenSpec
+
+The tools differ less in features than in how long they keep the spec alive. Birgitta Böckeler's [comparison of Kiro, Spec Kit and Tessl](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) on martinfowler.com sorts approaches into three levels: spec-first (write a spec, use it for the task, then let it go), spec-anchored (keep the spec and evolve it with the feature) and spec-as-source (humans edit the spec, never the code). Most tooling today is spec-first.
+
+- GitHub Spec Kit is open source and works with most coding agents. It walks a feature from spec to plan to tasks to implementation, and reached 1.0 in August 2026.
+- AWS Kiro is an IDE built around a spec-first workflow, generating requirements, a design and a task list before code.
+- Tessl leans toward spec-as-source, plus a registry of usage specs that teach agents how to use specific libraries.
+- OpenSpec is open source and aimed at existing codebases. [Thoughtworks' Radar](https://www.thoughtworks.com/radar/tools/openspec) moved it to Trial, citing how well it retrofits specs onto code that already exists.
+
+My advice is to start with the markdown template above and no tool. Adopt a tool when your team already reviews against specs and wants the spec-to-task step automated. A tool that generates specs nobody reviews against just produces more markdown.
+
+## Does spec-driven development reduce bugs?
+
+Not by itself. Brenn Hill's ESEM 2026 paper, ["Specification Artifacts in Open-Source Pull Request Workflows Do Not Reduce Defects"](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84), looked at 88,052 pull requests across 119 open-source repositories. After matching for task complexity, PRs with specification artifacts showed no meaningful difference in defect introduction from PRs without them. Spec quality didn't predict defects or rework either. The raw correlation between specs and bugs came from developers writing specs for their hardest work.
+
+Two caveats keep this from being the last word. The study covers specs in ordinary open-source PR workflows, not SDD tool output, which no repository in the sample committed. And it measures whether a spec was present, not whether anyone reviewed the code against it.
+
+That second caveat is the argument of this post. A spec is an input to review. If nobody checks the diff against it, it's a longer prompt with a file extension, and a null result like the paper's is what you'd expect.
 
 ## Where it breaks down
 
-Spec-driven development isn't a substitute for judgment, it's a place to put judgment where it's checkable. Two ways it goes wrong in practice, both preventable:
+Spec-driven development isn't a substitute for judgment, it's a place to put judgment where it's checkable. Four ways it goes wrong:
 
-Treating the spec as a one-time artifact instead of a living one. Requirements shift mid-build more often than anyone plans for, and a spec that doesn't get updated alongside that shift becomes exactly as unreliable as no spec at all, just with more false confidence attached.
+Treating the spec as a one-time artifact. Requirements shift mid-build more often than anyone plans for, and a spec that doesn't get updated alongside that shift becomes exactly as unreliable as no spec at all, with more false confidence attached.
 
-Assuming a good spec means a lighter review. It doesn't. It changes what the review is checking, from "is this code sensible" to "does this code satisfy the contract, and was the contract right," but it doesn't remove the need for a human to check either one, which is why the number of specs in flight still needs [a cap tied to what one person can actually verify](/wip-limits-for-ai-agents).
+Assuming a good spec means a lighter review. It doesn't. It changes what the review checks, from "is this code sensible" to "does this code satisfy the contract, and was the contract right," but it doesn't remove the need for a human to check either one. That's why the number of specs in flight still needs [a cap tied to what one person can actually verify](/wip-limits-for-ai-agents), and why sprint commitments should be [priced in review hours](/plan-sprints-in-review-hours).
+
+Using it for exploratory work. When you don't yet know what you want, a spec just freezes a guess. Let the agent spike it, throw the spike away, then write the spec from what you learned.
+
+Using it for small changes. A one-line fix with an obvious test doesn't need five headed sections. If the spec would take longer to write than the diff takes to review, skip it.
 
 ## Bringing it together
 
-The GitClear numbers describe a real cost: duplication up, refactoring down, in the same years AI-assisted coding scaled fastest. Spec-driven development doesn't fix that by making agents smarter. It fixes it by giving them, and the humans reviewing their output, a fixed target to check drift against instead of a memory of what a prompt was supposed to mean. Write the contract first, keep it small enough to read, version it with the code, and review the diff against it before anything else. That's most of the practice, and none of it requires new tooling to start doing tomorrow.
+The GitClear numbers describe a real cost: duplication up, refactoring down, in the same years AI-assisted coding scaled fastest. The ESEM study says specs alone don't fix it. What fixes it is giving agents, and the humans reviewing their output, a fixed target written in advance, then checking against it. That's also what makes a task well-specified, and on [well-specified tasks a cheaper effort level does just as well](/agent-effort-level-is-the-cost-dial). Write the contract first, keep it small enough to read, version it with the code, and review the diff against it before anything else. None of that needs a new tool to start tomorrow.
