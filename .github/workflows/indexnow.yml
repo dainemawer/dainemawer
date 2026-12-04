@@ -1,0 +1,56 @@
+name: IndexNow
+
+# Tells IndexNow engines (Bing, Yandex, Seznam, Naver, Yep) about posts and
+# TILs added or edited in a push to main, once Vercel has deployed them.
+# See apps/blog/scripts/indexnow.mts. No secrets: the key is public by design.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/blog/content/posts/**
+      - apps/blog/content/til/**
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: Space-separated site paths to submit (e.g. "my-post til/my-til /")
+        required: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Submit changed URLs
+        working-directory: apps/blog
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          MANUAL_PATHS: ${{ inputs.paths }}
+        run: |
+          if [ -n "$MANUAL_PATHS" ]; then
+            pnpm indexnow $MANUAL_PATHS
+            exit 0
+          fi
+          # Added or modified posts/TILs, plus the indexes that list them.
+          changed=$(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- content/posts content/til | grep '\.mdx$' || true)
+          [ -z "$changed" ] && { echo "Nothing to submit."; exit 0; }
+          paths=$(echo "$changed" | sed -E 's#^apps/blog/content/posts/##; s#^apps/blog/content/til/#til/#; s#\.mdx$##')
+          pnpm indexnow $paths / til
