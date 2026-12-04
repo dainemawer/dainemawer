@@ -12,6 +12,7 @@
     "audit:links": "tsx scripts/link-audit.ts",
     "crosspost": "tsx --env-file-if-exists=../../.env.local scripts/crosspost.mts",
     "announce": "tsx --env-file-if-exists=../../.env.local scripts/announce.mts",
+    "indexnow": "tsx scripts/indexnow.mts",
     "cfp-scan": "tsx scripts/cfp-scan.mts"
   },
   "dependencies": {
