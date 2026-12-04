@@ -11,7 +11,7 @@ import { getAllPosts } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "Now",
   description:
-    "What has my attention this month, kept honest by a visible date.",
+    "What has Daine Mawer's attention this month: what I'm founding, building, leading, reading and deliberately not doing, kept honest by a visible date.",
   openGraph: pageOpenGraph("/now"),
   alternates: {
     canonical: "/now",

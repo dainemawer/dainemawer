@@ -19,7 +19,7 @@ export async function generateMetadata(
   const slice = paginate(getPostsByTopic(topic.slug), 1);
   return {
     title: `${topic.name} articles`,
-    description: topic.dek,
+    description: topic.description,
     openGraph: pageOpenGraph(`/topics/${slug}`),
     alternates: {
       canonical: `/topics/${slug}`,

@@ -12,7 +12,8 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: contact.dek,
+  description:
+    "How to reach Daine Mawer about a post, a talk invitation, or something I got wrong. The inbox is open, and the contact form goes straight to me.",
   openGraph: pageOpenGraph("/contact"),
   alternates: {
     canonical: "/contact",

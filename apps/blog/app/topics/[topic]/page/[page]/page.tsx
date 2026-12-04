@@ -45,7 +45,7 @@ export async function generateMetadata(
   const path = pagePath(base, page);
   return {
     title: `${topic.name} articles — page ${page} of ${totalPages}`,
-    description: `Page ${page} of ${totalPages}. ${topic.dek}`,
+    description: `Page ${page} of ${totalPages}. ${topic.description}`,
     openGraph: pageOpenGraph(path),
     alternates: {
       canonical: path,

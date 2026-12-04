@@ -24,7 +24,8 @@ const mdxOptions = {
 
 export const metadata: Metadata = {
   title: "TIL",
-  description: TIL_DESCRIPTION,
+  description:
+    "Short notes from Daine Mawer on things I learned this week, usually one problem and its fix, from coding agents and Claude Code to git and pnpm.",
   openGraph: pageOpenGraph("/til"),
   alternates: {
     canonical: "/til",

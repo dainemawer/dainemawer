@@ -8,7 +8,8 @@ import { usesReviewedOn, usesSections } from "@/lib/uses";
 
 export const metadata: Metadata = {
   title: "Uses",
-  description: "The hardware and software I actually open every day, and why.",
+  description:
+    "The hardware, software and AI tools Daine Mawer actually opens every day as a Staff Engineer, and why each one earned its place in the setup.",
   openGraph: pageOpenGraph("/uses"),
   alternates: {
     canonical: "/uses",

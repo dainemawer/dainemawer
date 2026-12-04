@@ -13,7 +13,13 @@ import { formatArticleDate } from "@/lib/format";
 import { pageOpenGraph } from "@/lib/open-graph";
 import { tilSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
-import { getAllTils, getTilBySlug, getTilContent } from "@/lib/til";
+import {
+  getAdjacentTils,
+  getAllTils,
+  getTilBySlug,
+  getTilContent,
+  tilDescription,
+} from "@/lib/til";
 
 const mdxOptions = {
   remarkPlugins: [remarkGfm],
@@ -24,17 +30,24 @@ export function generateStaticParams() {
   return getAllTils().map((til) => ({ slug: til.slug }));
 }
 
+const TITLE_SUFFIX = ` — ${site.name}`;
+
 export async function generateMetadata(
   props: PageProps<"/til/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const til = getTilBySlug(slug);
   if (!til) return {};
+  const content = getTilContent(slug);
+  const title = `TIL: ${til.seoTitle ?? til.title}`;
   return {
-    title: `TIL: ${til.title}`,
-    // A TIL has no dek; the note is short enough that its own opening is
-    // the right description.
-    description: `Today I learned: ${til.title}.`,
+    // Drop the "— Daine Mawer" suffix when it would push the title past
+    // the ~70 characters a results page shows.
+    title:
+      title.length + TITLE_SUFFIX.length > 70 ? { absolute: title } : title,
+    description: content
+      ? tilDescription(til, content.rawBody)
+      : `Today I learned: ${til.title}.`,
     alternates: {
       canonical: `/til/${slug}`,
       types: { "text/markdown": `/til/${slug}.md` },
@@ -57,6 +70,7 @@ export default async function TilPage(props: PageProps<"/til/[slug]">) {
   if (!til || !content) notFound();
 
   const published = formatArticleDate(til.date);
+  const { newer, older } = getAdjacentTils(slug);
   const words = content.rawBody.trim().split(/\s+/).filter(Boolean).length;
 
   return (
@@ -107,7 +121,26 @@ export default async function TilPage(props: PageProps<"/til/[slug]">) {
           />
         </div>
 
-        <nav aria-label="TIL navigation" className="mt-19 text-sm text-muted">
+        <nav
+          aria-label="TIL navigation"
+          className="mt-19 flex flex-col gap-3 text-sm text-muted"
+        >
+          {newer && (
+            <Link
+              href={`/til/${newer.slug}`}
+              className="hover:text-ink focus-visible:text-ink"
+            >
+              Newer: {newer.title}
+            </Link>
+          )}
+          {older && (
+            <Link
+              href={`/til/${older.slug}`}
+              className="hover:text-ink focus-visible:text-ink"
+            >
+              Older: {older.title}
+            </Link>
+          )}
           <Link href="/til" className="hover:text-ink focus-visible:text-ink">
             All TILs
           </Link>

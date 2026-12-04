@@ -8,7 +8,8 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What data this site collects, and why.",
+  description:
+    "What data dainemawer.com collects and why: analytics, cookies, the newsletter, the contact form and hosting, and what each one keeps about you.",
   openGraph: pageOpenGraph("/privacy"),
   alternates: {
     canonical: "/privacy",

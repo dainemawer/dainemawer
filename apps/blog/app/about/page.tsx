@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "What I write about, and how to verify who's actually writing this.",
+    "Who writes dainemawer.com: Daine Mawer, a Staff Engineer at Fueled in Cape Town. What I write about, and how to verify who's actually writing this.",
   openGraph: pageOpenGraph("/about"),
   alternates: {
     canonical: "/about",
