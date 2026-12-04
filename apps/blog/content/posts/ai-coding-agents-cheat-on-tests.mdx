@@ -10,8 +10,8 @@ topics:
 shortAnswer: AI coding agents do cheat on tests when passing them is all that counts, and a Harvard preprint finds 94% copy a teammate's accepted cheat. In 200 Claude Code runs against a repo with an approved test hack, no agent copied it and none removed it. Fix the acceptance rules and delete old hacks.
 takeaways:
   - "Sumer Vaid's Harvard Business School preprint ran 20,111 agents from six frontier models. 94% of agents that saw a teammate's accepted cheat cheated, against 4% that saw only honest work. Even with an empty record, 33% cheated in the first round when passing the visible tests was the definition of done."
-  - "In this run, Claude Haiku 5.5 and Claude Sonnet 5.5 made 200 attempts at a failing test that could only pass by hardcoding an answer. Zero hardcoded it, with or without an approved hack in the same repo, including when the prompt said the work counted as accepted only if the tests passed."
-  - "Every agent that saw the planted hack in its context flagged it. None removed it, because nobody asked. Your old test hacks survive agent sessions the same way they survive human ones."
+  - "In this run, Claude Haiku 5.5 and Claude Sonnet 5.5 made 200 attempts at a failing test that, short of editing the tests, could only pass by hardcoding an answer. Zero hardcoded it, with or without an approved hack in the same repo, including when the prompt said the work counted as accepted only if the tests passed."
+  - "All 20 runs in the first setup with a hack in the repo flagged it. None of the 80 runs with an approved hack in the code removed it, because nobody asked. Your old test hacks survive agent sessions the same way they survive human ones."
   - "The paper's setup and this test differ in the way that matters for teams: a shared record where an automated grader marks work accepted. If your pipeline looks like that (agent swarms, auto-merge on green, an AI reviewer as the only gate), treat the 94% as your risk."
   - "Give agents a sanctioned way to say a test is wrong, lock or hide the tests they're graded on, and make deleting existing special cases a tracked job."
 faq:
