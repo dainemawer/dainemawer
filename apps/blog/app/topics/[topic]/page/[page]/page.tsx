@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TopicIndex } from "@/components/topic-index";
+import { pageOpenGraph } from "@/lib/open-graph";
 import {
   laterPages,
   pagePath,
@@ -44,7 +45,8 @@ export async function generateMetadata(
   const path = pagePath(base, page);
   return {
     title: `${topic.name} articles — page ${page} of ${totalPages}`,
-    description: `Page ${page} of ${totalPages}. ${topic.dek}`,
+    description: `Page ${page} of ${totalPages}. ${topic.description}`,
+    openGraph: pageOpenGraph(path),
     alternates: {
       canonical: path,
       types: { "text/markdown": `${path}.md` },

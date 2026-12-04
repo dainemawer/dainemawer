@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { MetaRow } from "@/components/meta-row";
 import { PageShell } from "@/components/page-shell";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { privacySections, privacyUpdated } from "@/lib/privacy";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What data this site collects, and why.",
+  description:
+    "What data dainemawer.com collects and why: analytics, cookies, the newsletter, the contact form and hosting, and what each one keeps about you.",
+  openGraph: pageOpenGraph("/privacy"),
   alternates: {
     canonical: "/privacy",
     types: { "text/markdown": "/privacy.md" },

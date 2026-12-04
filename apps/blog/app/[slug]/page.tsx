@@ -43,8 +43,10 @@ export async function generateMetadata(
     // absolute: bypasses the "%s — Daine Mawer" template. Most titles are
     // already close to the SERP truncation point on their own; appending
     // the site name would push several of them past it.
-    title: { absolute: post.title },
-    description: post.dek,
+    // `seoTitle`/`description` exist for when the headline or dek is the
+    // wrong length for a results page; the page itself still shows both.
+    title: { absolute: post.seoTitle ?? post.title },
+    description: post.description ?? post.dek,
     alternates: {
       canonical: `/${slug}`,
       types: { "text/markdown": `/${slug}.md` },

@@ -1,6 +1,7 @@
 ---
 title: The Riskiest Line an Agent Writes in Your Expo App Is in app.json
 dek: In a React Native app, risk depends on which side of the native line a change lands, not on how big the diff is. When agents write the diff, that line has to be checked by a machine before a reviewer ever opens the PR.
+description: 'In Expo, a change that moves the runtime fingerprint can''t ship over the air. Check it in CI and set review depth for agent PRs by that, not diff size.'
 date: '2026-11-02'
 topics:
   - react-native

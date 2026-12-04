@@ -12,6 +12,10 @@ export type Post = {
   readTime: string;
   wordCount: number;
   topics: string[]; // topic slugs
+  /** Optional shorter <title> when the headline runs past ~70 characters. */
+  seoTitle?: string;
+  /** Optional meta description when the dek is outside 110–160 characters. */
+  description?: string;
 };
 
 const CONTENT_DIR = join(process.cwd(), "content/posts");
@@ -43,6 +47,8 @@ function loadPosts(): Post[] {
         readTime: readTimeFor(words),
         wordCount: words,
         topics: (data.topics as string[]) ?? [],
+        seoTitle: data.seoTitle as string | undefined,
+        description: data.description as string | undefined,
       };
     });
 }

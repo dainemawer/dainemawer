@@ -59,6 +59,10 @@ export function personSchema() {
         "@id": site.venture.id,
         name: site.venture.name,
         url: site.venture.url,
+        // Google reads ProfessionalService as a LocalBusiness, which
+        // requires an address; without it every page failed rich-results
+        // validation. Same city-level address as the Person.
+        address: postalAddress(),
       },
     ],
     address: postalAddress(),

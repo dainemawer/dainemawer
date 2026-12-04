@@ -27,7 +27,12 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s — ${site.name}` },
+  // The homepage uses the default; the bare name was too short to say
+  // what the site is about in a results page.
+  title: {
+    default: `${site.name} — React Native, Next.js and AI engineering`,
+    template: `%s — ${site.name}`,
+  },
   description: site.description,
   alternates: {
     canonical: "/",
