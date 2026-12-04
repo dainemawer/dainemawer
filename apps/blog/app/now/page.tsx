@@ -5,12 +5,14 @@ import { PageShell } from "@/components/page-shell";
 import { PostListItem } from "@/components/post-list-item";
 import { renderInlineText } from "@/lib/inline-markdown";
 import { now } from "@/lib/now";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Now",
   description:
     "What has my attention this month, kept honest by a visible date.",
+  openGraph: pageOpenGraph("/now"),
   alternates: {
     canonical: "/now",
     types: { "text/markdown": "/now.md" },

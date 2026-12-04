@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { MetaRow } from "@/components/meta-row";
 import { PageShell } from "@/components/page-shell";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { privacySections, privacyUpdated } from "@/lib/privacy";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "What data this site collects, and why.",
+  openGraph: pageOpenGraph("/privacy"),
   alternates: {
     canonical: "/privacy",
     types: { "text/markdown": "/privacy.md" },

@@ -3,6 +3,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { PageShell } from "@/components/page-shell";
 import { Toc } from "@/components/toc";
 import { agents } from "@/lib/agents";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { site } from "@/lib/site";
 
 const sections = [
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   title: "Agent and developer resources",
   description:
     "When an AI agent should use dainemawer.com, how to fetch any page as Markdown, and every machine-readable endpoint on the site.",
+  openGraph: pageOpenGraph("/agents"),
   alternates: {
     canonical: "/agents",
     types: { "text/markdown": "/agents.md" },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HomeIndex } from "@/components/home-index";
+import { pageOpenGraph } from "@/lib/open-graph";
 import {
   laterPages,
   pagePath,
@@ -39,6 +40,7 @@ export async function generateMetadata(
   return {
     title: `Writing — page ${page} of ${totalPages}`,
     description: `Page ${page} of ${totalPages}. ${site.description}`,
+    openGraph: pageOpenGraph(path),
     alternates: {
       canonical: path,
       types: {

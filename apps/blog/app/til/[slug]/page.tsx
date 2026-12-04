@@ -10,6 +10,7 @@ import { getMdxComponents } from "@/components/mdx-components";
 import { PageShell } from "@/components/page-shell";
 import { ShareLinks } from "@/components/share-links";
 import { formatArticleDate } from "@/lib/format";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { tilSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { getAllTils, getTilBySlug, getTilContent } from "@/lib/til";
@@ -38,15 +39,13 @@ export async function generateMetadata(
       canonical: `/til/${slug}`,
       types: { "text/markdown": `/til/${slug}.md` },
     },
-    openGraph: {
+    // TILs have no card of their own, so they borrow the site-wide one.
+    openGraph: pageOpenGraph(`/til/${slug}`, {
       type: "article",
-      url: `${site.url}/til/${slug}`,
-      siteName: site.name,
-      locale: "en_US",
       publishedTime: til.date,
       authors: [site.url],
       tags: til.tags,
-    },
+    }),
   };
 }
 

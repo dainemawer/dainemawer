@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getMdxComponents } from "@/components/mdx-components";
 import { PageShell } from "@/components/page-shell";
 import { formatPostDate } from "@/lib/format";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { tilCollectionSchema } from "@/lib/schema";
 import {
   getAllTils,
@@ -24,6 +25,7 @@ const mdxOptions = {
 export const metadata: Metadata = {
   title: "TIL",
   description: TIL_DESCRIPTION,
+  openGraph: pageOpenGraph("/til"),
   alternates: {
     canonical: "/til",
     types: {

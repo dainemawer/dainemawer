@@ -6,12 +6,14 @@ import { JsonLd } from "@/components/json-ld";
 import { MetaRow } from "@/components/meta-row";
 import { PageShell } from "@/components/page-shell";
 import { contact } from "@/lib/contact";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { contactPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: contact.dek,
+  openGraph: pageOpenGraph("/contact"),
   alternates: {
     canonical: "/contact",
     types: { "text/markdown": "/contact.md" },

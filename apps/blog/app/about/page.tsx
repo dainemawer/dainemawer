@@ -6,6 +6,7 @@ import { MetaRow } from "@/components/meta-row";
 import { PageShell } from "@/components/page-shell";
 import { TrackedLink } from "@/components/tracked-link";
 import { about } from "@/lib/about";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { profilePageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "What I write about, and how to verify who's actually writing this.",
+  openGraph: pageOpenGraph("/about"),
   alternates: {
     canonical: "/about",
     types: { "text/markdown": "/about.md" },

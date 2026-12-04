@@ -3,11 +3,13 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { PageShell } from "@/components/page-shell";
 import { Toc } from "@/components/toc";
 import { formatArticleDate } from "@/lib/format";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { usesReviewedOn, usesSections } from "@/lib/uses";
 
 export const metadata: Metadata = {
   title: "Uses",
   description: "The hardware and software I actually open every day, and why.",
+  openGraph: pageOpenGraph("/uses"),
   alternates: {
     canonical: "/uses",
     types: { "text/markdown": "/uses.md" },

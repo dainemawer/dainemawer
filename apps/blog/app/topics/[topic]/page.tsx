@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TopicIndex } from "@/components/topic-index";
+import { pageOpenGraph } from "@/lib/open-graph";
 import { pagePath, paginate } from "@/lib/pagination";
 import { getPostsByTopic } from "@/lib/posts";
 import { getTopicBySlug, topics } from "@/lib/topics";
@@ -19,6 +20,7 @@ export async function generateMetadata(
   return {
     title: `${topic.name} articles`,
     description: topic.dek,
+    openGraph: pageOpenGraph(`/topics/${slug}`),
     alternates: {
       canonical: `/topics/${slug}`,
       types: { "text/markdown": `/topics/${slug}.md` },
